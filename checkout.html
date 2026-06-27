@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .checkout-layout {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 110px 48px 88px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 48px;
+      align-items: start;
+    }
+    .checkout-section { margin-bottom: 40px; }
+    .checkout-section-head { font-size:0.6rem; letter-spacing:0.26em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid rgba(201,168,76,0.1); }
+    .form-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .payment-option { display:flex; align-items:center; gap:14px; padding:16px; background:var(--surface); border:1px solid rgba(245,239,227,0.07); cursor:pointer; margin-bottom:10px; transition:border-color 0.2s; }
+    .payment-option.selected { border-color:var(--gold-bright); }
+    .payment-option input[type="radio"] { accent-color:var(--gold-bright); width:15px; height:15px; cursor:pointer; flex-shrink:0; }
+    .payment-option-label { font-size:0.85rem; color:var(--ivory); }
+    .payment-option-sub   { font-size:0.72rem; color:var(--ivory-mute); margin-top:2px; }
+    .payment-details { background:var(--card); padding:16px 18px; margin-bottom:14px; border-left:2px solid var(--gold); display:none; }
+    .payment-details.show { display:block; }
+    .payment-details p { font-size:0.8rem; line-height:1.9; color:var(--ivory-dim); }
+    .payment-details strong { color:var(--gold-bright); }
+    .upload-area { border:1px dashed rgba(201,168,76,0.25); padding:28px; text-align:center; cursor:pointer; background:var(--surface); transition:border-color 0.2s; }
+    .upload-area:hover { border-color:rgba(201,168,76,0.5); }
+    .upload-area p { font-size:0.78rem; color:var(--ivory-mute); margin-top:8px; }
+    .upload-area input { display:none; }
+    .upload-preview { margin-top:12px; font-size:0.75rem; color:var(--gold); }
+    /* Order summary sidebar */
+    .order-sidebar { background:var(--surface); padding:28px; position:sticky; top:90px; border:1px solid rgba(201,168,76,0.08); }
+    .sidebar-head  { font-size:0.6rem; letter-spacing:0.26em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+    .sidebar-item  { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid rgba(245,239,227,0.06); align-items:center; }
+    .sidebar-item-img { width:50px; aspect-ratio:1; background:var(--forest); overflow:hidden; flex-shrink:0; }
+    .sidebar-item-img img { width:100%; height:100%; object-fit:cover; }
+    .sidebar-item-name  { font-family:var(--serif); font-size:0.95rem; color:var(--ivory); }
+    .sidebar-item-price { font-size:0.72rem; color:var(--gold-bright); margin-top:2px; }
+    .sidebar-total-row  { display:flex; justify-content:space-between; padding:10px 0; font-size:0.8rem; color:var(--ivory-dim); border-bottom:1px solid rgba(245,239,227,0.06); }
+    .sidebar-grand-total{ display:flex; justify-content:space-between; padding:14px 0 0; font-family:var(--serif); font-size:1.2rem; color:var(--ivory); }
+    .sidebar-grand-total span:last-child { color:var(--gold-bright); }
+    .submit-btn { width:100%; margin-top:24px; text-align:center; }
+    .error-msg { font-size:0.72rem; color:#e07070; margin-top:8px; display:none; }
+    @media (max-width:860px) { .checkout-layout { grid-template-columns:1fr; padding:100px 20px 60px; } .order-sidebar { position:static; } .form-grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="checkout-layout page-enter">
+    <!-- FORM -->
+    <div>
+      <h2 style="color:var(--ivory);margin-bottom:36px;">Checkout</h2>
+
+      <!-- Customer info -->
+      <div class="checkout-section">
+        <div class="checkout-section-head">Your Information</div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Full Name *</label><input type="text" id="fullName" class="form-input" placeholder="Fatima Ahmed"></div>
+          <div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" id="phone" class="form-input" placeholder="03XX-XXXXXXX"></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Instagram Username *</label><input type="text" id="instagram" class="form-input" placeholder="@yourhandle"></div>
+          <div class="form-group"><label class="form-label">Email (optional)</label><input type="email" id="email" class="form-input" placeholder="you@email.com"></div>
+        </div>
+      </div>
+
+      <!-- Shipping -->
+      <div class="checkout-section">
+        <div class="checkout-section-head">Shipping Address</div>
+        <div class="form-group"><label class="form-label">Street Address *</label><input type="text" id="address" class="form-input" placeholder="House #, Street, Area"></div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">City *</label><input type="text" id="city" class="form-input" placeholder="Islamabad"></div>
+          <div class="form-group">
+            <label class="form-label">Province *</label>
+            <select id="province" class="form-select">
+              <option value="">Select province</option>
+              <option>Punjab</option><option>Sindh</option><option>KPK</option>
+              <option>Balochistan</option><option>Islamabad (ICT)</option><option>AJK</option><option>Gilgit-Baltistan</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nail sizing upload -->
+      <div class="checkout-section">
+        <div class="checkout-section-head">Nail Size Submission</div>
+        <p style="font-size:0.8rem;color:var(--ivory-dim);margin-bottom:16px;line-height:1.9;">Upload photos of your nails using the coin method. Not sure how? <a href="size-guide.html" style="color:var(--gold);">Read the size guide</a>.</p>
+        <div class="upload-area" onclick="document.getElementById('sizePhotos').click()">
+          <div style="font-family:var(--serif);font-style:italic;color:var(--ivory-mute);font-size:1.1rem;">Click to upload nail size photos</div>
+          <p>PNG, JPG — up to 5 photos</p>
+          <input type="file" id="sizePhotos" accept="image/*" multiple onchange="handleSizeUpload(this)">
+          <div class="upload-preview" id="sizePreview"></div>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="checkout-section">
+        <div class="checkout-section-head">Payment Method</div>
+        <div class="payment-option" id="payEasypaisa" onclick="selectPayment('easypaisa')">
+          <input type="radio" name="payment" value="easypaisa">
+          <div><div class="payment-option-label">Easypaisa</div><div class="payment-option-sub">Send payment to our Easypaisa account</div></div>
+        </div>
+        <div class="payment-details" id="detailsEasypaisa">
+          <p>Send payment to: <strong>03XX-XXXXXXX</strong><br>
+          Account Name: <strong>VibenGlow Nail Art</strong><br>
+          After sending, upload your payment screenshot below.</p>
+        </div>
+        <div class="payment-option" id="payBank" onclick="selectPayment('bank')">
+          <input type="radio" name="payment" value="bank">
+          <div><div class="payment-option-label">Bank Transfer</div><div class="payment-option-sub">Transfer to our bank account</div></div>
+        </div>
+        <div class="payment-details" id="detailsBank">
+          <p>Bank: <strong>HBL</strong><br>
+          Account Title: <strong>VibenGlow Nail Art</strong><br>
+          IBAN: <strong>PK00HABB0000000000000000</strong><br>
+          After transferring, upload your receipt below.</p>
+        </div>
+
+        <!-- Receipt upload -->
+        <div style="margin-top:16px;" id="receiptSection">
+          <label class="form-label">Payment Receipt / Screenshot *</label>
+          <div class="upload-area" onclick="document.getElementById('receiptFile').click()">
+            <div style="font-family:var(--serif);font-style:italic;color:var(--ivory-mute);font-size:1rem;">Upload payment screenshot</div>
+            <p>PNG or JPG</p>
+            <input type="file" id="receiptFile" accept="image/*" onchange="handleReceiptUpload(this)">
+            <div class="upload-preview" id="receiptPreview"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="checkout-section">
+        <div class="checkout-section-head">Order Notes (optional)</div>
+        <textarea id="orderNotes" class="form-textarea" placeholder="Any special instructions for your order..."></textarea>
+      </div>
+
+      <div class="error-msg" id="formError">Please fill in all required fields.</div>
+      <button class="btn btn-gold submit-btn" onclick="submitOrder()">Place Order</button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="order-sidebar">
+      <div class="sidebar-head">Your Order</div>
+      <div id="sidebarItems"></div>
+      <div id="sidebarTotals"></div>
+      <button class="btn btn-gold submit-btn" onclick="submitOrder()">Place Order</button>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let selectedPayment = '';
+
+    window.selectPayment = (method) => {
+      selectedPayment = method;
+      document.querySelectorAll('.payment-option').forEach(el=>el.classList.remove('selected'));
+      document.querySelectorAll('.payment-details').forEach(el=>el.classList.remove('show'));
+      document.getElementById('pay'+method.charAt(0).toUpperCase()+method.slice(1)).classList.add('selected');
+      document.getElementById('details'+method.charAt(0).toUpperCase()+method.slice(1)).classList.add('show');
+      document.querySelector('#pay'+method.charAt(0).toUpperCase()+method.slice(1)+' input').checked = true;
+    };
+
+    window.handleSizeUpload = (input) => {
+      const names = Array.from(input.files).map(f=>f.name).join(', ');
+      document.getElementById('sizePreview').textContent = input.files.length + ' file(s) selected: ' + names;
+    };
+    window.handleReceiptUpload = (input) => {
+      if (input.files[0]) document.getElementById('receiptPreview').textContent = 'Selected: ' + input.files[0].name;
+    };
+
+    window.submitOrder = () => {
+      const required = { 'fullName':'Full Name','phone':'Phone Number','instagram':'Instagram','address':'Address','city':'City','province':'Province' };
+      for (const [id, label] of Object.entries(required)) {
+        if (!document.getElementById(id)?.value.trim()) {
+          document.getElementById('formError').textContent = label + ' is required.';
+          document.getElementById('formError').style.display = 'block';
+          document.getElementById(id).focus();
+          return;
+        }
+      }
+      if (!selectedPayment) {
+        document.getElementById('formError').textContent = 'Please select a payment method.';
+        document.getElementById('formError').style.display = 'block';
+        return;
+      }
+      document.getElementById('formError').style.display = 'none';
+      // Save order info and go to confirmation
+      const order = {
+        name: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        instagram: document.getElementById('instagram').value,
+        email: document.getElementById('email').value,
+        address: document.getElementById('address').value + ', ' + document.getElementById('city').value + ', ' + document.getElementById('province').value,
+        payment: selectedPayment,
+        notes: document.getElementById('orderNotes').value,
+        cart: getCart(),
+        total: localStorage.getItem('vibenglowOrderTotal') || getCartSubtotal(),
+        date: new Date().toLocaleDateString('en-PK'),
+        orderNum: 'VG-' + Date.now().toString().slice(-6),
+      };
+      localStorage.setItem('vibenglowLastOrder', JSON.stringify(order));
+      clearCart();
+      window.location.href = 'confirmation.html';
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = getCart();
+      const itemsEl = document.getElementById('sidebarItems');
+      const totalsEl = document.getElementById('sidebarTotals');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p style="font-style:italic;color:var(--ivory-mute);font-size:0.85rem;">Your cart is empty. <a href="shop.html" style="color:var(--gold);">Go shop</a></p>';
+        return;
+      }
+      itemsEl.innerHTML = cart.map(item =>
+        '<div class="sidebar-item">' +
+          '<div class="sidebar-item-img">'+(item.image?'<img src="'+item.image+'" alt="'+item.name+'">' : '')+'</div>' +
+          '<div><div class="sidebar-item-name">'+item.name+' x'+item.quantity+'</div><div class="sidebar-item-price">PKR '+(item.price*item.quantity).toLocaleString()+'</div></div>' +
+        '</div>'
+      ).join('');
+      const disc = JSON.parse(localStorage.getItem('vibenglowDiscount') || '{"rate":0}');
+      const sub  = getCartSubtotal();
+      const off  = Math.round(sub * (disc.rate||0));
+      const ship = 200;
+      const tot  = sub - off + ship;
+      totalsEl.innerHTML =
+        '<div class="sidebar-total-row"><span>Subtotal</span><span>PKR '+sub.toLocaleString()+'</span></div>' +
+        (off > 0 ? '<div class="sidebar-total-row" style="color:var(--gold-bright)"><span>Discount</span><span>− PKR '+off.toLocaleString()+'</span></div>' : '') +
+        '<div class="sidebar-total-row"><span>Shipping</span><span>PKR '+ship.toLocaleString()+'</span></div>' +
+        '<div class="sidebar-grand-total"><span>Total</span><span>PKR '+tot.toLocaleString()+'</span></div>';
+      localStorage.setItem('vibenglowOrderTotal', tot);
+    });
+  </script>
+</body>
+</html>

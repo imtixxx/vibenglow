@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .confirm-wrap { max-width:680px; margin:0 auto; padding:130px 48px 88px; text-align:center; }
+    .confirm-icon { width:72px; height:72px; border-radius:50%; border:1px solid rgba(201,168,76,0.4); display:flex; align-items:center; justify-content:center; margin:0 auto 28px; }
+    .confirm-icon svg { color:var(--gold-bright); }
+    .confirm-order-num { font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+    .confirm-box { background:var(--surface); border:1px solid rgba(201,168,76,0.08); padding:24px 28px; margin:32px 0; text-align:left; }
+    .confirm-box-head { font-size:0.58rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+    .confirm-detail { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(245,239,227,0.06); font-size:0.8rem; }
+    .confirm-detail:last-child { border-bottom:none; }
+    .confirm-detail span:first-child { color:var(--ivory-mute); }
+    .confirm-detail span:last-child  { color:var(--ivory); }
+    .confirm-next { margin-top:36px; }
+    .confirm-next p { font-size:0.8rem; color:var(--ivory-dim); line-height:1.9; margin-bottom:20px; }
+    @media (max-width:600px) { .confirm-wrap { padding:100px 20px 60px; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="confirm-wrap page-enter">
+    <div class="confirm-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <div class="confirm-order-num" id="orderNum">Order #VG-000000</div>
+    <h1 style="color:var(--ivory);margin-bottom:14px;">Order <em>Confirmed</em></h1>
+    <p style="max-width:460px;margin:0 auto;">Thank you for your order. We'll review your payment and get started on your nails. You'll hear from us on Instagram within 24 hours.</p>
+
+    <div class="confirm-box" id="orderDetails"></div>
+
+    <div class="confirm-next">
+      <p>We'll DM you on Instagram to confirm your sizing and provide production updates. Make sure your DMs are open on <strong style="color:var(--gold-bright);">@viben_glow</strong>.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="shop.html" class="btn btn-outline-gold">Continue Shopping</a>
+        <a href="https://instagram.com/viben_glow" target="_blank" class="btn btn-gold">Message Us on Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div id="footer-placeholder"></div>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const order = JSON.parse(localStorage.getItem('vibenglowLastOrder') || '{}');
+      if (!order.orderNum) return;
+      document.getElementById('orderNum').textContent = 'Order ' + order.orderNum;
+      const items = (order.cart||[]).map(i=>i.name+' x'+i.quantity).join(', ');
+      document.getElementById('orderDetails').innerHTML =
+        '<div class="confirm-box-head">Order Summary</div>' +
+        '<div class="confirm-detail"><span>Order Number</span><span>' + order.orderNum + '</span></div>' +
+        '<div class="confirm-detail"><span>Date</span><span>' + order.date + '</span></div>' +
+        '<div class="confirm-detail"><span>Items</span><span style="text-align:right;max-width:240px;">' + items + '</span></div>' +
+        '<div class="confirm-detail"><span>Total</span><span style="color:var(--gold-bright)">PKR ' + parseInt(order.total).toLocaleString() + '</span></div>' +
+        '<div class="confirm-detail"><span>Payment</span><span>' + (order.payment==='easypaisa'?'Easypaisa':'Bank Transfer') + '</span></div>' +
+        '<div class="confirm-detail"><span>Shipping to</span><span style="text-align:right;max-width:220px;">' + order.address + '</span></div>';
+    });
+  </script>
+</body>
+</html>

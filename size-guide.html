@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Size Guide — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .guide-layout { max-width:860px; margin:0 auto; padding:48px 48px 88px; }
+    .steps-list   { margin-top:48px; }
+    .step-card    { display:grid; grid-template-columns:56px 1fr; gap:24px; padding:28px 0; border-bottom:1px solid rgba(245,239,227,0.055); align-items:start; }
+    .step-card:first-child { border-top:1px solid rgba(245,239,227,0.055); }
+    .step-number  { font-family:var(--serif); font-size:2rem; font-weight:300; color:rgba(226,192,96,0.3); line-height:1; }
+    .step-title   { font-family:var(--serif); font-size:1.2rem; color:var(--ivory); margin-bottom:8px; }
+    .step-body    { font-size:0.82rem; color:var(--ivory-dim); line-height:1.95; }
+    .tip-box      { background:var(--surface); border-left:2px solid var(--gold); padding:18px 22px; margin:32px 0; }
+    .tip-box p    { font-size:0.8rem; color:var(--ivory-dim); line-height:1.9; }
+    .tip-label    { font-size:0.58rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+    .mistakes-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; }
+    .mistake-item { background:var(--surface); padding:18px 20px; border-top:1px solid rgba(201,168,76,0.12); }
+    .mistake-title{ font-family:var(--serif); font-size:1rem; color:var(--ivory); margin-bottom:6px; }
+    .mistake-desc { font-size:0.76rem; color:var(--ivory-mute); line-height:1.8; }
+    .faq-item     { padding:20px 0; border-bottom:1px solid rgba(245,239,227,0.055); }
+    .faq-q        { font-family:var(--serif); font-size:1.05rem; color:var(--ivory); margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+    .faq-a        { font-size:0.8rem; color:var(--ivory-dim); line-height:1.9; display:none; }
+    .faq-a.open   { display:block; }
+    .faq-chevron  { color:var(--gold); font-size:0.9rem; transition:transform 0.2s; }
+    .faq-q.open .faq-chevron { transform:rotate(180deg); }
+    @media (max-width:600px) { .guide-layout { padding:32px 20px 60px; } .mistakes-grid { grid-template-columns:1fr; } .step-card { grid-template-columns:40px 1fr; gap:16px; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="page-header page-enter">
+    <div class="container">
+      <span class="eyebrow">Getting the Perfect Fit</span>
+      <h1 style="color:var(--ivory);">Size <em>Guide</em></h1>
+      <p style="margin-top:14px;max-width:500px;">The coin method gives us an exact measurement of your nail width. It takes under 5 minutes, here's exactly how to do it.</p>
+    </div>
+  </div>
+  <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <div class="guide-layout">
+    <span class="eyebrow">The Coin Method</span>
+    <h2 style="color:var(--ivory);">Step-by-step <em>tutorial</em></h2>
+
+    <div class="tip-box" style="margin-top:24px;">
+      <div class="tip-label">What you need</div>
+      <p>A coin (a 5-rupee coin works perfectly), your phone camera, and good lighting. That's it.</p>
+    </div>
+
+    <div class="steps-list stagger">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div>
+          <div class="step-title">Place the coin beside your nail</div>
+          <p class="step-body">Hold your hand flat on a table. Place a 5-rupee coin directly beside your thumb nail, sitting flush with the side of your finger. The coin acts as a reference scale for us to measure from.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div>
+          <div class="step-title">Take a clear, straight-down photo</div>
+          <p class="step-body">Holding your phone directly above your hand, take a photo looking straight down. Make sure both the coin and your full nail are clearly visible and in focus. Avoid angles — the photo should look like a flat top-down view.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div>
+          <div class="step-title">Repeat for all 10 fingers</div>
+          <p class="step-body">Take a photo for each hand, or photograph all 10 nails together if your hand is steady enough. The most important nails are thumb, index, and middle — but all 10 helps us give you the most accurate fit possible.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <div>
+          <div class="step-title">Upload your photos at checkout</div>
+          <p class="step-body">When you check out, there's a section to upload your sizing photos. Alternatively, DM them to us at @viben_glow on Instagram after placing your order. We'll handle the measuring — you don't need to provide any numbers.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;">
+      <span class="eyebrow">Common Mistakes</span>
+      <h2 style="color:var(--ivory);">What to <em>avoid</em></h2>
+      <div class="mistakes-grid fade-up">
+        <div class="mistake-item"><div class="mistake-title">Angled photos</div><p class="mistake-desc">Tilted shots distort the nail width. Always shoot straight down from above.</p></div>
+        <div class="mistake-item"><div class="mistake-title">Coin too far away</div><p class="mistake-desc">The coin must be right beside the nail — not floating nearby — for accurate reference.</p></div>
+        <div class="mistake-item"><div class="mistake-title">Blurry images</div><p class="mistake-desc">Tap your phone screen on the nail area to focus before taking the shot.</p></div>
+        <div class="mistake-item"><div class="mistake-title">Long nails in the way</div><p class="mistake-desc">If you have long natural nails, trim them down or note your current length in the order notes.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;">
+      <span class="eyebrow">Questions</span>
+      <h2 style="color:var(--ivory);">Sizing <em>FAQ</em></h2>
+      <div style="margin-top:28px;" id="sizingFaq"></div>
+    </div>
+
+    <div style="margin-top:48px;text-align:center;padding:40px;background:var(--surface);border:1px solid rgba(201,168,76,0.07);" class="fade-up">
+      <span class="eyebrow">Still unsure?</span>
+      <h3 style="color:var(--ivory);margin-bottom:12px;font-size:1.4rem;">We'll help you get it right</h3>
+      <p style="margin-bottom:24px;max-width:400px;margin-left:auto;margin-right:auto;">DM us your photos on Instagram and we'll walk you through the process personally.</p>
+      <a href="https://instagram.com/viben_glow" target="_blank" class="btn btn-gold">DM @viben_glow</a>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const sizingFaqs = [
+      { q:'Can I use a different coin?', a:'Yes — any coin works as long as you tell us which one you used (e.g. 2-rupee, 1-rupee). The 5-rupee coin is most common and easiest to see in photos.' },
+      { q:'What if my nails are very small?', a:'Smaller nails are totally normal and we size down for them. Just take clear photos and we\'ll handle the rest. We carry sizes for all nail widths.' },
+      { q:'Do I need to measure in millimeters myself?', a:'No — we do all the measuring from your photos. You just need to provide clear, flat, well-lit photos with a coin for reference.' },
+      { q:'What if I order the wrong size?', a:'We\'ll contact you via Instagram before we start production to confirm sizing. If something doesn\'t fit after delivery, DM us and we\'ll work something out.' },
+      { q:'Can I send sizing photos after I place my order?', a:'Yes. If you prefer, place your order first and then DM your coin photos to @viben_glow. Just include your order number in the message.' },
+    ];
+    const faqEl = document.getElementById('sizingFaq');
+    faqEl.innerHTML = sizingFaqs.map((f,i) =>
+      '<div class="faq-item">' +
+        '<div class="faq-q" onclick="toggleFaq('+i+',this)">' +
+          f.q + '<span class="faq-chevron">▾</span>' +
+        '</div>' +
+        '<div class="faq-a" id="faq-'+i+'">'+f.a+'</div>' +
+      '</div>'
+    ).join('');
+    window.toggleFaq = (i, el) => {
+      const ans = document.getElementById('faq-'+i);
+      ans.classList.toggle('open');
+      el.classList.toggle('open');
+    };
+  </script>
+</body>
+</html>

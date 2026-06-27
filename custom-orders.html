@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Orders — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .custom-layout { max-width:var(--container); margin:0 auto; padding:48px 48px 88px; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; }
+    .process-steps { margin-top:40px; }
+    .process-step  { display:grid; grid-template-columns:44px 1fr; gap:18px; padding:22px 0; border-bottom:1px solid rgba(245,239,227,0.055); }
+    .process-step:first-child { border-top:1px solid rgba(245,239,227,0.055); }
+    .step-num  { font-family:var(--serif); font-style:italic; font-size:0.9rem; color:rgba(226,192,96,0.38); padding-top:3px; }
+    .step-title{ font-family:var(--serif); font-size:1.1rem; color:var(--ivory); margin-bottom:4px; }
+    .step-desc { font-size:0.78rem; color:var(--ivory-mute); line-height:1.9; }
+    .custom-form { background:var(--surface); padding:32px; border:1px solid rgba(201,168,76,0.08); }
+    .upload-area { border:1px dashed rgba(201,168,76,0.22); padding:24px; text-align:center; cursor:pointer; background:var(--card); transition:border-color 0.2s; }
+    .upload-area:hover { border-color:rgba(201,168,76,0.45); }
+    .upload-area p { font-size:0.74rem; color:var(--ivory-mute); margin-top:8px; }
+    .upload-area input { display:none; }
+    .upload-preview { margin-top:10px; font-size:0.72rem; color:var(--gold); }
+    .ig-cta-box { background:linear-gradient(135deg, var(--forest) 0%, var(--card) 100%); border:1px solid rgba(201,168,76,0.1); padding:28px; margin-top:24px; text-align:center; }
+    .ig-cta-box h3 { font-family:var(--serif); color:var(--ivory); margin-bottom:8px; font-size:1.3rem; }
+    .ig-cta-box p  { font-size:0.78rem; color:var(--ivory-dim); margin-bottom:16px; }
+    .formspree-notice { background:var(--card); border:1px solid rgba(201,168,76,0.15); padding:16px 18px; margin-bottom:20px; font-size:0.75rem; color:var(--ivory-dim); line-height:1.8; }
+    .formspree-notice strong { color:var(--gold-bright); }
+    .formspree-notice a { color:var(--gold); text-decoration:underline; }
+    .success-box { background:var(--forest); border:1px solid rgba(201,168,76,0.2); padding:28px; text-align:center; display:none; }
+    .success-box h3 { font-family:var(--serif); color:var(--ivory); margin-bottom:8px; }
+    .success-box p  { font-size:0.8rem; color:var(--ivory-dim); }
+    @media (max-width:860px) { .custom-layout { grid-template-columns:1fr; padding:32px 20px 60px; gap:40px; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="page-header page-enter">
+    <div class="container">
+      <span class="eyebrow">Bespoke</span>
+      <h1 style="color:var(--ivory);">Custom <em>Orders</em></h1>
+      <p style="margin-top:14px;max-width:480px;">Tell us your vision. We'll bring it to life — from a single-colour minimal set to an elaborate hand-painted design.</p>
+    </div>
+  </div>
+  <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <div class="custom-layout">
+    <!-- LEFT: Process -->
+    <div class="fade-up">
+      <span class="eyebrow">How it works</span>
+      <h2 style="color:var(--ivory);">The custom <em>process</em></h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">i.</div>
+          <div><div class="step-title">Submit your request</div><p class="step-desc">Fill in the form with your design ideas, preferred shape, length, and any inspiration photos.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">ii.</div>
+          <div><div class="step-title">We connect on Instagram</div><p class="step-desc">We'll DM you within 24 hours to discuss your design, confirm sizing, and finalise the details.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">iii.</div>
+          <div><div class="step-title">Confirm & pay</div><p class="step-desc">Once everything's agreed, we'll send you the final price. Payment via Easypaisa or bank transfer.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">iv.</div>
+          <div><div class="step-title">We craft your set</div><p class="step-desc">Your nails are handcrafted to order. Production takes 3–5 days, then we ship nationwide.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div>
+      <div class="custom-form fade-up">
+        <div style="font-size:0.6rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;">Request a Custom Set</div>
+
+        <div class="success-box" id="successBox">
+          <h3>Request received ✦</h3>
+          <p>We'll DM you on Instagram within 24 hours to discuss your design.</p>
+        </div>
+
+        <form id="customForm"
+              action="https://formspree.io/f/mykqwaqn"
+              method="POST"
+              enctype="multipart/form-data">
+
+          <!-- Hidden field so you know which form this came from -->
+          <input type="hidden" name="_subject" value="New Custom Order Request — VibenGlow">
+          <input type="hidden" name="_next" value="">
+
+          <div class="form-group">
+            <label class="form-label">Your Name *</label>
+            <input type="text" name="name" class="form-input" placeholder="Fatima Ahmed" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Instagram Handle *</label>
+            <input type="text" name="instagram" class="form-input" placeholder="@yourhandle" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" name="phone" class="form-input" placeholder="03XX-XXXXXXX">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Shape</label>
+            <select name="shape" class="form-select">
+              <option value="">Select shape</option>
+              <option>Almond</option>
+              <option>Coffin</option>
+              <option>Square</option>
+              <option>Oval</option>
+              <option>Stiletto</option>
+              <option>Not sure — advise me</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Length</label>
+            <select name="length" class="form-select">
+              <option value="">Select length</option>
+              <option>Short</option>
+              <option>Medium</option>
+              <option>Long</option>
+              <option>Extra Long</option>
+              <option>Not sure — advise me</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Design Description *</label>
+            <textarea name="description" class="form-textarea" placeholder="Describe your design idea — colours, themes, patterns, mood, occasion..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Inspiration Photos (optional)</label>
+            <div class="upload-area" onclick="document.getElementById('inspoPics').click()">
+              <div style="font-family:var(--serif);font-style:italic;color:var(--ivory-mute);">Click to upload inspiration photos</div>
+              <p>PNG or JPG — up to 5 photos</p>
+              <input type="file" id="inspoPics" name="inspiration_photos" accept="image/*" multiple onchange="handleInspoUpload(this)">
+              <div class="upload-preview" id="inspoPreview"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Range (PKR)</label>
+            <input type="text" name="budget" class="form-input" placeholder="e.g. 1000 – 1500">
+          </div>
+
+          <div style="font-size:0.72rem;color:#e07070;margin-bottom:10px;display:none;" id="custError"></div>
+          <button type="submit" class="btn btn-gold" style="width:100%;text-align:center;">Submit Request</button>
+        </form>
+      </div>
+
+      <div class="ig-cta-box fade-up">
+        <h3>Prefer to DM us directly?</h3>
+        <p>Send us your inspo photos and ideas straight on Instagram. We respond within 24 hours.</p>
+        <a href="https://instagram.com/viben_glow" target="_blank" class="btn btn-outline-gold">DM @viben_glow</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    window.handleInspoUpload = (input) => {
+      document.getElementById('inspoPreview').textContent = input.files.length + ' file(s) selected';
+    };
+
+    document.getElementById('customForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const formId = this.action.split('/').pop();
+      if (formId === 'YOUR_FORM_ID') {
+        document.getElementById('custError').textContent = 'Form not connected yet — please follow the setup steps above.';
+        document.getElementById('custError').style.display = 'block';
+        return;
+      }
+
+      const submitBtn = this.querySelector('[type="submit"]');
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+
+      try {
+        const data = new FormData(this);
+        const response = await fetch(this.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          this.style.display = 'none';
+          document.getElementById('setupNotice').style.display = 'none';
+          document.getElementById('successBox').style.display = 'block';
+        } else {
+          throw new Error('Server error');
+        }
+      } catch (err) {
+        document.getElementById('custError').textContent = 'Something went wrong. Please DM us on Instagram instead.';
+        document.getElementById('custError').style.display = 'block';
+        submitBtn.textContent = 'Submit Request';
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

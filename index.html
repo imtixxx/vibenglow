@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibenGlow — Luxury Press-On Nails Pakistan</title>
+  <meta name="description" content="Handcrafted luxury press-on nails. Custom sizing. Premium materials. Nationwide delivery across Pakistan.">
+  <meta property="og:title" content="VibenGlow — Luxury Press-On Nails">
+  <meta property="og:description" content="Handcrafted luxury press-on nails. Custom sizing. Ships nationwide across Pakistan.">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+
+  <style>
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 70% at 75% 40%, rgba(26,58,32,0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+        linear-gradient(160deg, #0c1a0e 0%, #0a110b 55%, #0d0f0a 100%);
+    }
+
+    /* Video zone — right half of hero */
+    .hero-video-zone {
+      position: absolute; top: 0; right: 0;
+      width: 50%; height: 100%; z-index: 1; overflow: hidden;
+    }
+    .hero-video-zone::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 2;
+      background:
+        linear-gradient(to right, var(--bg) 0%, transparent 28%),
+        linear-gradient(to top,   var(--bg) 0%, transparent 22%);
+      pointer-events: none;
+    }
+    .hero-video-zone video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+      display: block;
+    }
+    .video-placeholder {
+      position: absolute; inset: 0;
+      background: var(--forest);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      opacity: 0.45;
+      transition: opacity 0.5s ease;
+    }
+    .video-placeholder.hidden { opacity: 0; pointer-events: none; }
+    .play-ring {
+      width: 66px; height: 66px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.5);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-tri {
+      width: 0; height: 0; margin-left: 4px;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      border-left: 16px solid rgba(201,168,76,0.65);
+    }
+    .video-note {
+      font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(201,168,76,0.5);
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(to top, rgba(10,17,11,0.96) 0%, rgba(10,17,11,0.22) 55%, rgba(10,17,11,0.04) 100%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 3;
+      padding: 0 48px 68px;
+      max-width: 660px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 0.58rem; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+    }
+    .hero-tag-line { width: 28px; height: 1px; background: var(--gold); opacity: 0.6; }
+    .hero-buttons  { display: flex; gap: 12px; }
+
+    @media (max-width: 768px) {
+      .hero-video-zone { display: none; }
+      .hero-content    { padding: 0 20px 56px; max-width: 100%; }
+      .hero-buttons    { flex-direction: column; max-width: 240px; }
+    }
+
+    /* ── WHY ── */
+    .why-section {
+      padding: 90px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 88px;
+      align-items: start;
+    }
+    .why-item {
+      display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(245,239,227,0.055);
+    }
+    .why-item:first-child { border-top: 1px solid rgba(245,239,227,0.055); }
+    .why-num   { font-family: var(--serif); font-size: 0.9rem; color: rgba(226,192,96,0.38); font-style: italic; padding-top: 3px; }
+    .why-title { font-family: var(--serif); font-size: 1.18rem; color: var(--ivory); margin-bottom: 4px; }
+    .why-desc  { font-size: 0.76rem; color: var(--ivory-mute); line-height: 1.9; }
+
+    @media (max-width: 860px) {
+      .why-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 20px; }
+    }
+
+    /* ── PRODUCTS ── */
+    .products-section { padding: 90px 48px; background: var(--deep); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .products-section { padding: 60px 20px; }
+      .products-grid    { grid-template-columns: 1fr 1fr; }
+      .products-grid .product-card:nth-child(2) { margin-top: 0 !important; }
+      .products-grid .product-card:nth-child(3) { margin-top: 0 !important; }
+    }
+    @media (max-width: 480px) { .products-grid { grid-template-columns: 1fr; } }
+
+    /* ── REVIEWS ── */
+    .reviews-section { padding: 90px 48px; }
+    .reviews-layout  {
+      display: grid; grid-template-columns: 1fr 1.7fr; gap: 64px; align-items: start;
+    }
+    .review-big       { border-left: 1px solid rgba(201,168,76,0.28); padding-left: 28px; }
+    .review-big-quote { font-family: var(--serif); font-size: 1.7rem; font-style: italic; font-weight: 300; color: var(--ivory); line-height: 1.45; margin-bottom: 22px; }
+    .review-big-by    { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+    .reviews-stack .review-card { background: transparent; border: none; border-top: 1px solid rgba(245,239,227,0.055); padding: 20px 0; }
+    .reviews-stack .review-card:last-child { border-bottom: 1px solid rgba(245,239,227,0.055); }
+
+    @media (max-width: 768px) {
+      .reviews-section { padding: 60px 20px; }
+      .reviews-layout  { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ── INSTAGRAM ── */
+    .ig-section {
+      padding: 80px 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      background: linear-gradient(160deg, rgba(26,58,32,0.18) 0%, transparent 60%);
+    }
+    .ig-handle { font-family: var(--serif); font-size: 3.4rem; font-weight: 300; color: var(--ivory); line-height: 1; margin-bottom: 14px; }
+
+    @media (max-width: 680px) {
+      .ig-section { flex-direction: column; text-align: center; padding: 56px 20px; }
+      .ig-handle  { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="nav-placeholder"></div>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-video-zone">
+      <!--
+        VIDEO SETUP — follow these steps:
+        1. Put your video file in the images/ folder
+        2. Name it exactly: hero-video.mp4
+        3. That's it — the video will play automatically
+        Supported formats: .mp4 (recommended), .webm
+      -->
+      <video
+        id="heroVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="images/hero-poster.jpg"
+      >
+        <source src="images/hero-video.mp4" type="video/mp4">
+        <source src="images/hero-video.webm" type="video/webm">
+      </video>
+      <div class="video-placeholder" id="videoPlaceholder">
+        <div class="play-ring"><div class="play-tri"></div></div>
+        <span class="video-note">Your nail video goes here</span>
+      </div>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content page-enter">
+      <div class="hero-tag">
+        <span class="hero-tag-line"></span>
+        Handcrafted in Pakistan &nbsp;·&nbsp; Ships Nationwide
+      </div>
+      <h1 style="color:var(--ivory); margin-bottom:26px;">
+        Nails that<br>tell your<br><em>story.</em>
+      </h1>
+      <p style="max-width:400px; margin-bottom:38px;">
+        Luxury press-on nails made to fit you — not a standard size.<br>
+        Custom, premium, built to last.
+      </p>
+      <div class="hero-buttons">
+        <a href="shop.html" class="btn btn-gold">Shop Collections</a>
+        <a href="custom-orders.html" class="btn btn-ghost">Order Custom Set</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       WHY VIBENGLOW
+  ══════════════════════════════════════════ -->
+  <section class="why-section">
+    <div class="fade-up">
+      <span class="eyebrow">Why VibenGlow</span>
+      <h2 style="color:var(--ivory);">The<br><em>VibenGlow</em><br>difference.</h2>
+      <p style="margin-top:20px; max-width:260px;">
+        We don't do mass-produced. Every set leaves our hands with intention — fitted, finished, and made for the person wearing it.
+      </p>
+    </div>
+    <div class="stagger">
+      <div class="why-item">
+        <div class="why-num">i.</div>
+        <div><div class="why-title">Handcrafted</div><p class="why-desc">Every set made with precision and care. No two alike.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">ii.</div>
+        <div><div class="why-title">Custom Sizing</div><p class="why-desc">Measured and fitted to your exact nail shape.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">iii.</div>
+        <div><div class="why-title">Premium Materials</div><p class="why-desc">Only the finest products go into every single set.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">iv.</div>
+        <div><div class="why-title">Nationwide Delivery</div><p class="why-desc">Shipped carefully to every city across Pakistan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FEATURED PRODUCTS
+  ══════════════════════════════════════════ -->
+  <section class="products-section">
+    <div class="section-header fade-up">
+      <div>
+        <span class="eyebrow">Collections</span>
+        <h2 style="color:var(--ivory);">Featured <em>designs</em></h2>
+      </div>
+      <a href="shop.html" class="section-link">View all</a>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       REVIEWS
+  ══════════════════════════════════════════ -->
+  <section class="reviews-section">
+    <span class="eyebrow fade-up">What they're saying</span>
+    <div class="reviews-layout">
+      <div class="review-big fade-up">
+        <div class="review-big-quote">
+          "I've ordered three sets now and every single one has been absolutely perfect. The quality is unreal."
+        </div>
+        <div class="review-big-by">Fatima A. &nbsp;·&nbsp; Islamabad</div>
+      </div>
+      <div class="reviews-stack stagger">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Finally found press-ons that actually fit. The sizing guide was so helpful."</p>
+          <div class="review-rule"></div>
+          <div class="review-author">Zainab K. &nbsp;·&nbsp; Lahore</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Sent my inspo and they delivered something even better than I imagined."</p>
+          <div class="review-rule"></div>
+          <div class="review-author">Sara M. &nbsp;·&nbsp; Karachi</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Wore them to a wedding and got compliments all night. Already ordering again."</p>
+          <div class="review-rule"></div>
+          <div class="review-author">Hira N. &nbsp;·&nbsp; Islamabad</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px;">
+      <a href="reviews.html" class="btn btn-outline-gold">Read All Reviews</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       INSTAGRAM CTA
+  ══════════════════════════════════════════ -->
+  <section class="ig-section fade-up">
+    <div>
+      <span class="eyebrow">Follow Along</span>
+      <div class="ig-handle">@viben_glow</div>
+      <p style="max-width:400px;">
+        Our latest designs, client photos, and behind the scenes — all on Instagram. DM us for custom orders.
+      </p>
+    </div>
+    <a href="https://instagram.com/viben_glow" target="_blank" class="btn btn-gold">
+      Follow on Instagram
+    </a>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // ── VIDEO: hide placeholder once video loads ──
+      const video = document.getElementById('heroVideo');
+      const placeholder = document.getElementById('videoPlaceholder');
+
+      function hideVideoPlaceholder() {
+        placeholder.classList.add('hidden');
+      }
+
+      // If video is already ready (cached), hide placeholder immediately
+      if (video.readyState >= 3) {
+        hideVideoPlaceholder();
+      } else {
+        video.addEventListener('canplay', hideVideoPlaceholder, { once: true });
+      }
+
+      // If video fails to load (no file yet), placeholder stays visible — that's fine
+      video.addEventListener('error', () => {
+        // No file uploaded yet — placeholder shows, no console errors
+      });
+
+      // ── FEATURED PRODUCTS ──
+      const grid = document.getElementById('featuredGrid');
+      if (!grid) return;
+      const featured = products.filter(p => p.featured).slice(0, 3);
+      if (featured.length === 0) {
+        grid.innerHTML = '<p style="opacity:0.4;grid-column:1/-1;text-align:center;font-family:var(--serif);font-style:italic;">Collections coming soon.</p>';
+      } else {
+        grid.innerHTML = featured.map((p, i) => renderProductCard(p, i)).join('');
+      }
+    });
+  </script>
+</body>
+</html>

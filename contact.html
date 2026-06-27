@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .contact-layout { max-width:var(--container); margin:0 auto; padding:48px 48px 88px; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; }
+    .contact-method { display:grid; grid-template-columns:44px 1fr; gap:18px; padding:24px 0; border-bottom:1px solid rgba(245,239,227,0.055); align-items:start; }
+    .contact-method:first-child { border-top:1px solid rgba(245,239,227,0.055); }
+    .contact-icon   { width:36px; height:36px; background:var(--forest); border:1px solid rgba(201,168,76,0.2); display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; }
+    .contact-method-title { font-family:var(--serif); font-size:1.1rem; color:var(--ivory); margin-bottom:4px; }
+    .contact-method-desc  { font-size:0.78rem; color:var(--ivory-mute); line-height:1.85; }
+    .contact-method-link  { display:inline-block; margin-top:10px; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); border-bottom:1px solid rgba(201,168,76,0.3); padding-bottom:2px; }
+    .contact-form   { background:var(--surface); padding:32px; border:1px solid rgba(201,168,76,0.08); }
+    @media (max-width:860px) { .contact-layout { grid-template-columns:1fr; padding:32px 20px 60px; gap:40px; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="page-header page-enter">
+    <div class="container">
+      <span class="eyebrow">Get in Touch</span>
+      <h1 style="color:var(--ivory);">Contact <em>Us</em></h1>
+      <p style="margin-top:14px;max-width:460px;">We're a small team and we actually reply. Reach out — we respond within 24 hours.</p>
+    </div>
+  </div>
+  <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <div class="contact-layout">
+    <!-- Contact methods -->
+    <div class="fade-up">
+      <span class="eyebrow">How to reach us</span>
+      <h2 style="color:var(--ivory);margin-bottom:0;">Get in <em>touch</em></h2>
+      <div style="margin-top:8px;">
+        <div class="contact-method">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div>
+            <div class="contact-method-title">Instagram</div>
+            <p class="contact-method-desc">Our main channel. DM us for custom orders, sizing questions, or anything else. We respond to every message.</p>
+            <a href="https://instagram.com/viben_glow" target="_blank" class="contact-method-link">@viben_glow</a>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.22 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-method-title">WhatsApp</div>
+            <p class="contact-method-desc">Coming soon — WhatsApp ordering will be available shortly. For now, Instagram DMs are the fastest way to reach us.</p>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-method-title">Email</div>
+            <p class="contact-method-desc">For formal inquiries, collaborations, or press. We check email regularly but Instagram is faster for order-related questions.</p>
+            <a href="mailto:hello@vibenglow.pk" class="contact-method-link">hello@vibenglow.pk</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:36px;padding:20px;background:var(--surface);border-left:2px solid var(--gold);">
+        <div style="font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Response Times</div>
+        <p style="font-size:0.8rem;color:var(--ivory-dim);line-height:1.9;">Instagram DMs: within a few hours<br>Email: within 24 hours<br>Order updates: we'll proactively DM you</p>
+      </div>
+    </div>
+
+    <!-- Contact form -->
+    <div class="contact-form fade-up">
+      <div style="font-size:0.6rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;">Send a Message</div>
+      <div class="form-group"><label class="form-label">Name *</label><input type="text" id="contactName" class="form-input" placeholder="Your name"></div>
+      <div class="form-group"><label class="form-label">Instagram / Phone</label><input type="text" id="contactHandle" class="form-input" placeholder="@handle or phone number"></div>
+      <div class="form-group"><label class="form-label">Email</label><input type="email" id="contactEmail" class="form-input" placeholder="you@email.com"></div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <select id="contactSubject" class="form-select">
+          <option value="">Select topic</option>
+          <option>Custom Order Inquiry</option>
+          <option>Order Issue</option>
+          <option>Sizing Help</option>
+          <option>Shipping Question</option>
+          <option>Collaboration / Press</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Message *</label><textarea id="contactMsg" class="form-textarea" placeholder="Tell us what you need..."></textarea></div>
+      <div style="font-size:0.72rem;color:#e07070;margin-bottom:10px;display:none;" id="contactError"></div>
+      <button class="btn btn-gold" style="width:100%;text-align:center;" onclick="submitContact()">Send Message</button>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    window.submitContact = () => {
+      const name = document.getElementById('contactName').value.trim();
+      const msg  = document.getElementById('contactMsg').value.trim();
+      const errEl = document.getElementById('contactError');
+      if (!name || !msg) {
+        errEl.textContent = 'Please fill in your name and message.';
+        errEl.style.display = 'block'; return;
+      }
+      errEl.style.display = 'none';
+      showToast('Message sent! We\'ll be in touch soon.');
+      document.getElementById('contactName').value = '';
+      document.getElementById('contactHandle').value = '';
+      document.getElementById('contactEmail').value = '';
+      document.getElementById('contactMsg').value = '';
+    };
+  </script>
+</body>
+</html>

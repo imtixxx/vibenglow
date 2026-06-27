@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 48px 48px 88px;
+    }
+
+    /* Sidebar */
+    .filters-sidebar { position: sticky; top: 90px; height: fit-content; }
+    .filter-group    { margin-bottom: 28px; }
+    .filter-head     { font-size: 0.58rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(201,168,76,0.12); }
+    .filter-option   { display: flex; align-items: center; gap: 10px; padding: 5px 0; cursor: pointer; font-size: 0.8rem; color: var(--ivory-dim); transition: color 0.2s; }
+    .filter-option:hover { color: var(--ivory); }
+    .filter-option input[type="checkbox"] { accent-color: var(--gold-bright); width: 13px; height: 13px; cursor: pointer; }
+    .price-row { display: flex; gap: 8px; align-items: center; }
+    .price-input {
+      width: 80px; padding: 8px 10px;
+      background: var(--surface); border: 1px solid rgba(245,239,227,0.1);
+      color: var(--ivory); font-family: var(--sans); font-size: 0.78rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .price-input:focus { border-color: rgba(201,168,76,0.35); }
+    .price-sep { font-size: 0.7rem; color: var(--ivory-mute); }
+
+    /* Controls */
+    .shop-controls {
+      display: flex; gap: 14px; align-items: center;
+      margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1; min-width: 180px; padding: 11px 16px;
+      background: var(--surface); border: 1px solid rgba(245,239,227,0.1);
+      color: var(--ivory); font-family: var(--sans); font-size: 0.8rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .search-input::placeholder { color: var(--ivory-mute); }
+    .search-input:focus { border-color: rgba(201,168,76,0.35); }
+    .sort-select {
+      padding: 11px 14px; background: var(--surface);
+      border: 1px solid rgba(245,239,227,0.1);
+      color: var(--ivory-dim); font-family: var(--sans); font-size: 0.78rem;
+      cursor: pointer; outline: none;
+    }
+    .results-label { font-size: 0.7rem; color: var(--ivory-mute); white-space: nowrap; }
+
+    /* Grid */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+    .no-results {
+      grid-column: 1/-1; text-align: center; padding: 80px 20px;
+      font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--ivory-mute);
+    }
+
+    @media (max-width: 900px) {
+      .shop-layout   { grid-template-columns: 1fr; padding: 32px 20px 60px; }
+      .filters-sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .shop-grid     { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .shop-grid { grid-template-columns: 1fr; }
+      .filters-sidebar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="nav-placeholder"></div>
+
+  <div class="page-header page-enter">
+    <div class="container">
+      <span class="eyebrow">Collections</span>
+      <h1 style="color:var(--ivory);">Shop <em>VibenGlow</em></h1>
+      <p style="margin-top:14px; max-width:460px;">
+        Every set handcrafted with care. Browse our collections or order something completely custom.
+      </p>
+    </div>
+  </div>
+
+  <div class="ticker" style="margin-top:0;">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <div class="shop-layout">
+
+    <!-- FILTERS -->
+    <aside class="filters-sidebar">
+      <div class="filter-group">
+        <div class="filter-head">Category</div>
+        <div id="filterCategory">
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Luxury Sets"> Luxury Sets</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Minimal Sets"> Minimal Sets</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Custom Work"> Custom Work</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Seasonal Designs"> Seasonal Designs</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-head">Shape</div>
+        <div id="filterShape">
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Almond"> Almond</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Coffin"> Coffin</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Square"> Square</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Oval"> Oval</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Stiletto"> Stiletto</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-head">Length</div>
+        <div id="filterLength">
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Short"> Short</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Medium"> Medium</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Long"> Long</label>
+          <label class="filter-option"><input type="checkbox" class="filter-cb" value="Extra Long"> Extra Long</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-head">Price (PKR)</div>
+        <div class="price-row">
+          <input type="number" id="priceMin" class="price-input" placeholder="Min" min="0">
+          <span class="price-sep">—</span>
+          <input type="number" id="priceMax" class="price-input" placeholder="Max" min="0">
+        </div>
+      </div>
+      <button class="btn btn-outline-gold" style="width:100%;font-size:0.6rem;margin-top:4px;" onclick="clearFilters()">
+        Clear Filters
+      </button>
+    </aside>
+
+    <!-- PRODUCTS AREA -->
+    <div>
+      <div class="shop-controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search designs...">
+        <select id="sortSelect" class="sort-select">
+          <option value="newest">Newest First</option>
+          <option value="popular">Most Popular</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+        <span class="results-label" id="resultsCount"></span>
+      </div>
+      <div class="shop-grid" id="productsGrid"></div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

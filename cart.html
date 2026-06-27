@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .cart-layout {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 110px 48px 88px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 48px;
+      align-items: start;
+    }
+    .cart-items-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:24px; border-bottom:1px solid rgba(245,239,227,0.07); padding-bottom:16px; }
+    .cart-item { display:grid; grid-template-columns:80px 1fr auto; gap:18px; align-items:center; padding:20px 0; border-bottom:1px solid rgba(245,239,227,0.06); }
+    .cart-item-img { aspect-ratio:1; background:var(--forest); overflow:hidden; }
+    .cart-item-img img { width:100%; height:100%; object-fit:cover; }
+    .cart-item-name { font-family:var(--serif); font-size:1.1rem; color:var(--ivory); margin-bottom:4px; }
+    .cart-item-opts { font-size:0.72rem; color:var(--ivory-mute); line-height:1.8; }
+    .cart-item-price { font-size:0.82rem; color:var(--gold-bright); white-space:nowrap; text-align:right; }
+    .qty-row { display:flex; align-items:center; gap:10px; margin-top:10px; }
+    .qty-btn { width:28px; height:28px; background:var(--surface); border:1px solid rgba(245,239,227,0.1); color:var(--ivory); font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:border-color 0.2s; }
+    .qty-btn:hover { border-color:var(--gold); }
+    .qty-val { font-size:0.85rem; min-width:20px; text-align:center; }
+    .remove-btn { font-size:0.65rem; color:var(--ivory-mute); cursor:pointer; letter-spacing:0.1em; text-transform:uppercase; background:none; border:none; margin-top:8px; display:block; transition:color 0.2s; }
+    .remove-btn:hover { color:var(--gold); }
+    .empty-cart { text-align:center; padding:80px 20px; }
+    .empty-cart h3 { font-family:var(--serif); font-style:italic; color:var(--ivory-mute); font-size:1.8rem; margin-bottom:16px; }
+    /* Summary */
+    .cart-summary { background:var(--surface); padding:28px; position:sticky; top:90px; border:1px solid rgba(201,168,76,0.08); }
+    .summary-head { font-size:0.6rem; letter-spacing:0.26em; text-transform:uppercase; color:var(--gold); margin-bottom:22px; }
+    .summary-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(245,239,227,0.06); font-size:0.8rem; color:var(--ivory-dim); }
+    .summary-row.total { border-bottom:none; margin-top:4px; font-family:var(--serif); font-size:1.2rem; color:var(--ivory); }
+    .summary-row.total span:last-child { color:var(--gold-bright); }
+    .discount-row { display:flex; gap:8px; margin:18px 0; }
+    .discount-input { flex:1; padding:10px 14px; background:var(--card); border:1px solid rgba(245,239,227,0.1); color:var(--ivory); font-family:var(--sans); font-size:0.78rem; outline:none; transition:border-color 0.2s; }
+    .discount-input:focus { border-color:rgba(201,168,76,0.35); }
+    .discount-input::placeholder { color:var(--ivory-mute); }
+    .discount-msg { font-size:0.72rem; margin-top:6px; }
+    .discount-msg.ok  { color:var(--gold-bright); }
+    .discount-msg.err { color:#e07070; }
+    @media (max-width:860px) { .cart-layout { grid-template-columns:1fr; padding:100px 20px 60px; } .cart-summary { position:static; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="cart-layout page-enter">
+    <div>
+      <div class="cart-items-head">
+        <h2 style="color:var(--ivory);">Your <em>Cart</em></h2>
+        <a href="shop.html" style="font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:2px;">Continue Shopping</a>
+      </div>
+      <div id="cartItems"></div>
+    </div>
+    <div class="cart-summary">
+      <div class="summary-head">Order Summary</div>
+      <div id="summaryRows"></div>
+      <div class="discount-row">
+        <input type="text" id="discountInput" class="discount-input" placeholder="Discount code">
+        <button class="btn btn-outline-gold" style="padding:10px 16px;font-size:0.62rem;" onclick="applyCode()">Apply</button>
+      </div>
+      <div class="discount-msg" id="discountMsg"></div>
+      <button class="btn btn-gold" style="width:100%;margin-top:20px;text-align:center;" onclick="window.location='checkout.html'" id="checkoutBtn">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+  <div id="footer-placeholder"></div>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let discountRate = 0;
+    let discountCode = '';
+
+    function renderCart() {
+      const cart = getCart();
+      const itemsEl   = document.getElementById('cartItems');
+      const summaryEl = document.getElementById('summaryRows');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<div class="empty-cart"><h3>Your cart is empty.</h3><p style="margin-bottom:24px;">Looks like you haven\'t added anything yet.</p><a href="shop.html" class="btn btn-gold">Shop Collections</a></div>';
+        summaryEl.innerHTML = '';
+        checkoutBtn.disabled = true;
+        checkoutBtn.style.opacity = '0.4';
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      checkoutBtn.style.opacity = '1';
+
+      itemsEl.innerHTML = cart.map((item, i) => {
+        const opts = [item.shape, item.length, item.finish].filter(Boolean).join(' · ');
+        return '<div class="cart-item">' +
+          '<div class="cart-item-img">' +
+            (item.image ? '<img src="'+item.image+'" alt="'+item.name+'">' : '') +
+          '</div>' +
+          '<div>' +
+            '<div class="cart-item-name">'+item.name+'</div>' +
+            (opts ? '<div class="cart-item-opts">'+opts+'</div>' : '') +
+            (item.notes ? '<div class="cart-item-opts" style="font-style:italic;">'+item.notes+'</div>' : '') +
+            '<div class="qty-row">' +
+              '<button class="qty-btn" onclick="changeQty('+i+','+(item.quantity-1)+')">−</button>' +
+              '<span class="qty-val">'+item.quantity+'</span>' +
+              '<button class="qty-btn" onclick="changeQty('+i+','+(item.quantity+1)+')">+</button>' +
+            '</div>' +
+            '<button class="remove-btn" onclick="removeItem('+i+')">Remove</button>' +
+          '</div>' +
+          '<div class="cart-item-price">PKR '+( item.price * item.quantity ).toLocaleString()+'</div>' +
+        '</div>';
+      }).join('');
+
+      const subtotal  = getCartSubtotal();
+      const discount  = Math.round(subtotal * discountRate);
+      const shipping  = subtotal > 0 ? 200 : 0;
+      const total     = subtotal - discount + shipping;
+
+      summaryEl.innerHTML =
+        '<div class="summary-row"><span>Subtotal</span><span>PKR '+subtotal.toLocaleString()+'</span></div>' +
+        (discount > 0 ? '<div class="summary-row" style="color:var(--gold-bright)"><span>Discount ('+discountCode+')</span><span>− PKR '+discount.toLocaleString()+'</span></div>' : '') +
+        '<div class="summary-row"><span>Shipping</span><span>'+(shipping > 0 ? 'PKR '+shipping.toLocaleString() : 'Free')+'</span></div>' +
+        '<div class="summary-row total"><span>Total</span><span>PKR '+total.toLocaleString()+'</span></div>';
+
+      localStorage.setItem('vibenglowOrderTotal', total);
+      localStorage.setItem('vibenglowDiscount', JSON.stringify({ code:discountCode, rate:discountRate }));
+    }
+
+    window.changeQty = (i, qty) => { updateQuantity(i, qty); renderCart(); };
+    window.removeItem = (i) => { removeFromCart(i); renderCart(); };
+
+    window.applyCode = () => {
+      const code = document.getElementById('discountInput').value.trim();
+      const rate = applyDiscount(code);
+      const msg  = document.getElementById('discountMsg');
+      if (rate > 0) {
+        discountRate = rate;
+        discountCode = code.toUpperCase();
+        msg.textContent = discountCode + ' applied — ' + (rate*100) + '% off';
+        msg.className = 'discount-msg ok';
+      } else {
+        discountRate = 0;
+        discountCode = '';
+        msg.textContent = 'Invalid code. Try VIBE10 or LAUNCH20.';
+        msg.className = 'discount-msg err';
+      }
+      renderCart();
+    };
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body>
+</html>

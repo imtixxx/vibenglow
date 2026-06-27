@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .product-page {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 110px 48px 88px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .gallery-main {
+      aspect-ratio: 3/4;
+      background: var(--forest);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-main img { width:100%; height:100%; object-fit:cover; }
+    .gallery-main-placeholder { font-family:var(--serif); font-style:italic; color:rgba(201,168,76,0.18); font-size:1.2rem; letter-spacing:0.08em; }
+    .gallery-thumbs { display:flex; gap:8px; margin-top:10px; }
+    .gallery-thumb { width:72px; aspect-ratio:1; background:var(--surface); border:1px solid transparent; cursor:pointer; overflow:hidden; transition:border-color 0.2s; flex-shrink:0; }
+    .gallery-thumb.active { border-color:var(--gold-bright); }
+    .gallery-thumb img { width:100%; height:100%; object-fit:cover; }
+    .product-info { position:sticky; top:90px; }
+    .product-category { font-size:0.58rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+    .product-title { font-family:var(--serif); font-size:2.8rem; font-weight:300; color:var(--ivory); line-height:1.05; margin-bottom:10px; }
+    .product-starting-price { font-size:1.1rem; color:var(--gold-bright); font-family:var(--serif); margin-bottom:22px; }
+    .product-desc { font-size:0.82rem; color:var(--ivory-dim); line-height:1.95; margin-bottom:32px; padding-bottom:32px; border-bottom:1px solid rgba(245,239,227,0.07); }
+    .option-group { margin-bottom:24px; }
+    .option-label { font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:10px; }
+    .option-label span { color:var(--ivory-dim); text-transform:none; letter-spacing:0; font-size:0.75rem; margin-left:8px; }
+    .option-pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .option-pill { padding:8px 18px; font-size:0.72rem; letter-spacing:0.1em; background:var(--surface); color:var(--ivory-dim); border:1px solid rgba(245,239,227,0.1); cursor:pointer; transition:all 0.2s; }
+    .option-pill:hover { border-color:rgba(201,168,76,0.3); color:var(--ivory); }
+    .option-pill.active { border-color:var(--gold-bright); color:var(--gold-bright); background:var(--gold-muted); }
+    .notes-textarea { width:100%; padding:12px 16px; background:var(--surface); border:1px solid rgba(245,239,227,0.1); color:var(--ivory); font-family:var(--sans); font-size:0.8rem; font-weight:300; resize:vertical; min-height:90px; outline:none; transition:border-color 0.2s; }
+    .notes-textarea::placeholder { color:var(--ivory-mute); }
+    .notes-textarea:focus { border-color:rgba(201,168,76,0.35); }
+    .product-cta { display:flex; gap:10px; margin-top:28px; }
+    .product-cta .btn { flex:1; text-align:center; }
+    .product-features { margin-top:32px; padding-top:28px; border-top:1px solid rgba(245,239,227,0.07); }
+    .feature-item { display:flex; align-items:center; gap:12px; padding:8px 0; font-size:0.78rem; color:var(--ivory-dim); }
+    .feature-dot { width:4px; height:4px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+    .related-section { padding:72px 48px 88px; background:var(--deep); }
+    .related-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; margin-top:40px; }
+    @media (max-width:860px) {
+      .product-page { grid-template-columns:1fr; padding:100px 20px 60px; gap:40px; }
+      .product-info { position:static; }
+      .related-section { padding:56px 20px 60px; }
+      .related-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:480px) { .related-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="product-page page-enter" id="productPage">
+    <div style="grid-column:1/-1;text-align:center;padding:60px;font-family:var(--serif);font-style:italic;color:var(--ivory-mute);">Loading...</div>
+  </div>
+  <section class="related-section">
+    <div class="section-header fade-up">
+      <div><span class="eyebrow">You may also like</span><h2 style="color:var(--ivory);">More <em>designs</em></h2></div>
+      <a href="shop.html" class="section-link">View all</a>
+    </div>
+    <div class="related-grid" id="relatedGrid"></div>
+  </section>
+  <div id="footer-placeholder"></div>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params  = new URLSearchParams(window.location.search);
+      const id      = parseInt(params.get('id'));
+      const product = products.find(p => p.id === id);
+      if (!product) {
+        document.getElementById('productPage').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:80px;font-family:var(--serif);font-style:italic;color:var(--ivory-mute);">Product not found. <a href="shop.html" style="color:var(--gold);">Back to shop</a></div>';
+        return;
+      }
+      document.title = product.name + ' — VibenGlow';
+      let selectedShape  = product.shape[0]  || '';
+      let selectedLength = product.length[0] || '';
+      let selectedFinish = product.finish[0] || '';
+      const hasImage = product.images && product.images[0];
+      const thumbsHTML = product.images.slice(0,5).map((src,i) =>
+        '<div class="gallery-thumb ' + (i===0?'active':'') + '" onclick="switchThumb(this,\''+src+'\')"><img src="'+src+'" alt="'+product.name+'" onerror="this.parentElement.style.display=\'none\'"></div>'
+      ).join('');
+      document.getElementById('productPage').innerHTML =
+        '<div>' +
+          '<div class="gallery-main" id="galleryMain">' +
+            (hasImage ? '<img id="mainImg" src="'+product.images[0]+'" alt="'+product.name+'">' : '<div class="gallery-main-placeholder">'+product.name+'</div>') +
+          '</div>' +
+          (product.images.length > 1 ? '<div class="gallery-thumbs">'+thumbsHTML+'</div>' : '') +
+        '</div>' +
+        '<div class="product-info">' +
+          '<div class="product-category">'+product.category+'</div>' +
+          '<h1 class="product-title">'+product.name+'</h1>' +
+          '<div class="product-starting-price">From PKR '+product.startingPrice.toLocaleString()+'</div>' +
+          '<p class="product-desc">'+product.description+'</p>' +
+          '<div class="option-group"><span class="option-label">Shape <span id="shapeVal">'+selectedShape+'</span></span><div class="option-pills">' +
+            product.shape.map(s=>'<div class="option-pill '+(s===selectedShape?'active':'')+'" onclick="selectOption(\'shape\',\''+s+'\',this)">'+s+'</div>').join('') +
+          '</div></div>' +
+          '<div class="option-group"><span class="option-label">Length <span id="lengthVal">'+selectedLength+'</span></span><div class="option-pills">' +
+            product.length.map(l=>'<div class="option-pill '+(l===selectedLength?'active':'')+'" onclick="selectOption(\'length\',\''+l+'\',this)">'+l+'</div>').join('') +
+          '</div></div>' +
+          '<div class="option-group"><span class="option-label">Finish <span id="finishVal">'+selectedFinish+'</span></span><div class="option-pills">' +
+            product.finish.map(f=>'<div class="option-pill '+(f===selectedFinish?'active':'')+'" onclick="selectOption(\'finish\',\''+f+'\',this)">'+f+'</div>').join('') +
+          '</div></div>' +
+          '<div class="option-group"><span class="option-label">Custom Notes (optional)</span><textarea id="customNotes" class="notes-textarea" placeholder="Any special requests, nail art details, or instructions..."></textarea></div>' +
+          '<div class="product-cta"><button class="btn btn-ghost" onclick="handleAddToCart()">Add to Cart</button><button class="btn btn-gold" onclick="handleBuyNow()">Buy Now</button></div>' +
+          '<div class="product-features">' +
+            '<div class="feature-item"><div class="feature-dot"></div>Handcrafted to order — allow 3–5 days</div>' +
+            '<div class="feature-item"><div class="feature-dot"></div>Custom sizing via coin method</div>' +
+            '<div class="feature-item"><div class="feature-dot"></div>Ships nationwide across Pakistan</div>' +
+            '<div class="feature-item"><div class="feature-dot"></div>DM @viben_glow for any questions</div>' +
+          '</div>' +
+        '</div>';
+      window.switchThumb = (el, src) => {
+        document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));
+        el.classList.add('active');
+        const m = document.getElementById('mainImg');
+        if (m) m.src = src;
+      };
+      window.selectOption = (type, val, el) => {
+        if (type==='shape')  { selectedShape=val;  document.getElementById('shapeVal').textContent=val; }
+        if (type==='length') { selectedLength=val; document.getElementById('lengthVal').textContent=val; }
+        if (type==='finish') { selectedFinish=val; document.getElementById('finishVal').textContent=val; }
+        el.closest('.option-pills').querySelectorAll('.option-pill').forEach(p=>p.classList.remove('active'));
+        el.classList.add('active');
+      };
+      window.handleAddToCart = () => addToCart(product.id, { shape:selectedShape, length:selectedLength, finish:selectedFinish, notes:document.getElementById('customNotes')?.value||'' });
+      window.handleBuyNow = () => { handleAddToCart(); window.location.href='cart.html'; };
+      const related = products.filter(p=>p.id!==id&&p.category===product.category).slice(0,3);
+      const fallback = products.filter(p=>p.id!==id&&!related.includes(p)).slice(0,3-related.length);
+      document.getElementById('relatedGrid').innerHTML = [...related,...fallback].slice(0,3).map(p=>renderProductCard(p)).join('');
+    });
+  </script>
+</body>
+</html>

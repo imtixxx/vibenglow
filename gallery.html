@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .gallery-filters { display:flex; gap:8px; flex-wrap:wrap; margin:32px 0 48px; }
+    .filter-tab { padding:9px 22px; font-size:0.65rem; font-weight:400; letter-spacing:0.15em; text-transform:uppercase; background:var(--surface); color:var(--ivory-dim); border:1px solid rgba(245,239,227,0.08); cursor:pointer; transition:all 0.2s; }
+    .filter-tab:hover  { border-color:rgba(201,168,76,0.3); color:var(--ivory); }
+    .filter-tab.active { border-color:var(--gold-bright); color:var(--gold-bright); background:var(--gold-muted); }
+    .gallery-grid {
+      columns: 3; column-gap: 4px;
+    }
+    .gallery-item { break-inside:avoid; margin-bottom:4px; position:relative; overflow:hidden; cursor:pointer; display:block; }
+    .gallery-item img { width:100%; display:block; transition:transform 0.4s ease; }
+    .gallery-item-placeholder {
+      width:100%; background:var(--forest);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--serif); font-style:italic; color:rgba(201,168,76,0.2);
+      font-size:0.9rem;
+    }
+    .gallery-item:hover img { transform:scale(1.04); }
+    .gallery-item-overlay {
+      position:absolute; inset:0; background:rgba(10,17,11,0.6);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      opacity:0; transition:opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity:1; }
+    .gallery-overlay-name  { font-family:var(--serif); font-size:1.1rem; color:var(--ivory); margin-bottom:4px; }
+    .gallery-overlay-cat   { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+    /* Lightbox */
+    .lightbox { position:fixed; inset:0; z-index:9999; background:rgba(7,9,10,0.96); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity 0.3s; }
+    .lightbox.open { opacity:1; pointer-events:all; }
+    .lightbox img  { max-width:90vw; max-height:90vh; object-fit:contain; }
+    .lightbox-close { position:absolute; top:20px; right:24px; font-size:1.5rem; color:var(--ivory-dim); cursor:pointer; background:none; border:none; transition:color 0.2s; }
+    .lightbox-close:hover { color:var(--gold); }
+    @media (max-width:768px) { .gallery-grid { columns:2; } }
+    @media (max-width:480px) { .gallery-grid { columns:1; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="page-header page-enter">
+    <div class="container">
+      <span class="eyebrow">Our Work</span>
+      <h1 style="color:var(--ivory);">The <em>Gallery</em></h1>
+      <p style="margin-top:14px;max-width:460px;">Every set we've crafted. Browse by category or scroll through it all.</p>
+    </div>
+  </div>
+  <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <div class="section container">
+    <div class="gallery-filters" id="galleryFilters">
+      <button class="filter-tab active" onclick="filterGallery('all',this)">All</button>
+      <button class="filter-tab" onclick="filterGallery('Luxury Sets',this)">Luxury Sets</button>
+      <button class="filter-tab" onclick="filterGallery('Minimal Sets',this)">Minimal Sets</button>
+      <button class="filter-tab" onclick="filterGallery('Custom Work',this)">Custom Work</button>
+      <button class="filter-tab" onclick="filterGallery('Seasonal Designs',this)">Seasonal Designs</button>
+    </div>
+    <div class="gallery-grid stagger" id="galleryGrid"></div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <section style="padding:72px 48px;background:var(--deep);text-align:center;" class="fade-up">
+    <span class="eyebrow">Want something like this?</span>
+    <h2 style="color:var(--ivory);margin-bottom:20px;">Order a <em>custom set</em></h2>
+    <p style="max-width:440px;margin:0 auto 32px;">See something you love? Send us an inspiration photo and we'll create something just for you.</p>
+    <a href="custom-orders.html" class="btn btn-gold">Start Custom Order</a>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Gallery items — add real images here later
+    const galleryItems = [
+      { name:'Emerald Empress', category:'Luxury Sets',   img:'images/emerald-empress-1.jpg', h:320 },
+      { name:'Ivory Dream',     category:'Minimal Sets',  img:'images/ivory-dream-1.jpg',    h:260 },
+      { name:'Golden Hour',     category:'Luxury Sets',   img:'images/golden-hour-1.jpg',    h:300 },
+      { name:'Midnight Garden', category:'Luxury Sets',   img:'images/midnight-garden-1.jpg', h:350 },
+      { name:'Clean Girl',      category:'Minimal Sets',  img:'images/clean-girl-1.jpg',     h:240 },
+      { name:'Noir Luxe',       category:'Luxury Sets',   img:'images/noir-luxe-1.jpg',      h:290 },
+      { name:'Rose Custom',     category:'Custom Work',   img:'',                             h:310 },
+      { name:'Winter Set',      category:'Seasonal Designs', img:'',                          h:270 },
+    ];
+
+    let currentFilter = 'all';
+
+    function filterGallery(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+      btn.classList.add('active');
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const list = currentFilter === 'all' ? galleryItems : galleryItems.filter(i=>i.category===currentFilter);
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = list.map((item, idx) =>
+        '<div class="gallery-item" onclick="openLightbox(\''+item.img+'\',\''+item.name+'\')">' +
+          (item.img
+            ? '<img src="'+item.img+'" alt="'+item.name+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+              '<div class="gallery-item-placeholder" style="height:'+item.h+'px;display:none;">'+item.name+'</div>'
+            : '<div class="gallery-item-placeholder" style="height:'+item.h+'px;">'+item.name+'</div>') +
+          '<div class="gallery-item-overlay">' +
+            '<div class="gallery-overlay-name">'+item.name+'</div>' +
+            '<div class="gallery-overlay-cat">'+item.category+'</div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    window.openLightbox = (src, name) => {
+      if (!src) return;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxImg').alt = name;
+      document.getElementById('lightbox').classList.add('open');
+    };
+    window.closeLightbox = () => document.getElementById('lightbox').classList.remove('open');
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    document.addEventListener('DOMContentLoaded', renderGallery);
+  </script>
+</body>
+</html>

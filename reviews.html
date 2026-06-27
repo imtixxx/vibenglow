@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews — VibenGlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <style>
+    .reviews-grid-full { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; margin-top:48px; }
+    .star-select { display:flex; gap:6px; margin-bottom:4px; }
+    .star-btn    { font-size:1.4rem; color:rgba(245,239,227,0.2); cursor:pointer; background:none; border:none; transition:color 0.15s; }
+    .star-btn.on { color:var(--gold-bright); }
+    .submit-review-box { background:var(--surface); padding:32px; border:1px solid rgba(201,168,76,0.08); max-width:600px; }
+    @media (max-width:860px) { .reviews-grid-full { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .reviews-grid-full { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="page-header page-enter">
+    <div class="container">
+      <span class="eyebrow">Client Love</span>
+      <h1 style="color:var(--ivory);">Real <em>Reviews</em></h1>
+      <p style="margin-top:14px;max-width:460px;">Every review is from a real client. We don't edit them — we earn them.</p>
+    </div>
+  </div>
+  <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <div class="section container">
+    <div class="section-header fade-up">
+      <div><span class="eyebrow">What they're saying</span><h2 style="color:var(--ivory);">Client <em>testimonials</em></h2></div>
+      <span id="reviewCount" style="font-size:0.72rem;color:var(--ivory-mute);"></span>
+    </div>
+    <div class="reviews-grid-full stagger" id="reviewsGrid"></div>
+  </div>
+
+  <div class="section" style="background:var(--deep);padding:72px 48px;">
+    <div class="container">
+      <span class="eyebrow fade-up">Share Your Experience</span>
+      <h2 class="fade-up" style="color:var(--ivory);margin-bottom:36px;">Leave a <em>review</em></h2>
+      <div class="submit-review-box fade-up">
+        <div class="form-group"><label class="form-label">Your Name *</label><input type="text" id="revName" class="form-input" placeholder="Fatima A."></div>
+        <div class="form-group"><label class="form-label">City</label><input type="text" id="revCity" class="form-input" placeholder="Islamabad"></div>
+        <div class="form-group">
+          <label class="form-label">Rating *</label>
+          <div class="star-select" id="starSelect">
+            <button class="star-btn" onclick="setRating(1)">★</button>
+            <button class="star-btn" onclick="setRating(2)">★</button>
+            <button class="star-btn" onclick="setRating(3)">★</button>
+            <button class="star-btn" onclick="setRating(4)">★</button>
+            <button class="star-btn" onclick="setRating(5)">★</button>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Your Review *</label><textarea id="revText" class="form-textarea" placeholder="Tell us about your experience..."></textarea></div>
+        <div style="font-size:0.72rem;color:#e07070;margin-bottom:10px;display:none;" id="revError"></div>
+        <button class="btn btn-gold" onclick="submitReview()">Submit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const defaultReviews = [
+      { name:'Fatima A.', city:'Islamabad', rating:5, text:'I\'ve ordered three sets now and every single one has been absolutely perfect. The quality is unreal for the price.' },
+      { name:'Zainab K.', city:'Lahore',    rating:5, text:'Finally found press-ons that actually fit! The sizing guide was so helpful and the design was exactly what I wanted.' },
+      { name:'Sara M.',   city:'Karachi',   rating:5, text:'The custom order process was so smooth. I DM\'d them my inspo and they delivered something even better than I imagined.' },
+      { name:'Hira N.',   city:'Islamabad', rating:5, text:'Wore them to a wedding and got compliments all night. Already ordering again for Eid.' },
+      { name:'Anum R.',   city:'Rawalpindi',rating:5, text:'Packaging was gorgeous and the nails lasted two full weeks. Absolutely worth every rupee.' },
+      { name:'Maryam S.', city:'Lahore',    rating:5, text:'I was nervous ordering nails online but the sizing system made it so easy. Perfect fit on the first try.' },
+    ];
+    let selectedRating = 0;
+
+    function loadReviews() {
+      const saved = JSON.parse(localStorage.getItem('vibenglowReviews') || '[]');
+      return [...defaultReviews, ...saved];
+    }
+
+    function renderReviews() {
+      const list = loadReviews();
+      document.getElementById('reviewCount').textContent = list.length + ' reviews';
+      document.getElementById('reviewsGrid').innerHTML = list.map(r =>
+        '<div class="review-card">' +
+          '<div class="review-stars">' + '★'.repeat(r.rating) + '</div>' +
+          '<p class="review-text">"' + r.text + '"</p>' +
+          '<div class="review-rule"></div>' +
+          '<div class="review-author">' + r.name + (r.city ? ' &nbsp;·&nbsp; ' + r.city : '') + '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    window.setRating = (n) => {
+      selectedRating = n;
+      document.querySelectorAll('.star-btn').forEach((btn,i) => btn.classList.toggle('on', i < n));
+    };
+
+    window.submitReview = () => {
+      const name  = document.getElementById('revName').value.trim();
+      const text  = document.getElementById('revText').value.trim();
+      const errEl = document.getElementById('revError');
+      if (!name || !text || !selectedRating) {
+        errEl.textContent = 'Please fill in your name, rating, and review.';
+        errEl.style.display = 'block'; return;
+      }
+      errEl.style.display = 'none';
+      const saved = JSON.parse(localStorage.getItem('vibenglowReviews') || '[]');
+      saved.push({ name, city: document.getElementById('revCity').value.trim(), rating: selectedRating, text });
+      localStorage.setItem('vibenglowReviews', JSON.stringify(saved));
+      document.getElementById('revName').value = '';
+      document.getElementById('revCity').value = '';
+      document.getElementById('revText').value = '';
+      selectedRating = 0;
+      document.querySelectorAll('.star-btn').forEach(b=>b.classList.remove('on'));
+      renderReviews();
+      showToast('Thank you for your review!');
+      window.scrollTo({ top:0, behavior:'smooth' });
+    };
+
+    document.addEventListener('DOMContentLoaded', renderReviews);
+  </script>
+</body>
+</html>
